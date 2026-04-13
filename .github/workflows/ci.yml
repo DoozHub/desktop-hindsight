@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'dooz-hindsight/**'
+      - '.github/workflows/dooz-hindsight-ci.yml'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'dooz-hindsight/**'
+
+jobs:
+  ci:
+    uses: ./.github/workflows/templates/node-ci.yml
+    with:
+      working-directory: dooz-hindsight
+      node-version: '20'
